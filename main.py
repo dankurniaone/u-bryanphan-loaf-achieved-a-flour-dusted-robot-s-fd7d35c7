@@ -13,6 +13,9 @@ import sys
 def main() -> int:
     here = os.path.dirname(os.path.abspath(__file__))
     source = os.path.join(here, "assets", "entry.jpg")
+    if not os.path.isfile(source):
+        print(f"missing entry image: {source}", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     dest = os.path.join(out_dir, "entry.png")
