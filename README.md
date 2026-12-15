@@ -6,9 +6,9 @@
 
 Bounty: https://make.fun/bounty/u-bryanphan-loaf-achieved-a-flour-dusted-robot-s-fd7d35c7
 
-A tiny robot, flour all over its face, lifts a sourdough loaf that is
-nearly as big as it is. The loaf leans. The robot does not care. One eye
-squints with pride; the other glows.
+A tiny robot leans back under a sourdough loaf nearly as big as it is.
+The loaf sags to one side. The robot holds on anyway, flour on its
+cap and cheeks, eyes wide with pride.
 
 ## Run it
 
@@ -16,23 +16,25 @@ squints with pride; the other glows.
 python3 main.py
 ```
 
-That copies `assets/entry.jpg` (1024×1024 JPEG) to `/output/entry.png`,
+That copies `assets/entry.jpg` (1024x1024 JPEG) to `/output/entry.png`,
 or to `$MAKEFUN_OUTPUT_DIR/entry.png` when that variable is set. Standard
 library only.
 
 ## Image credits
 
-The picture is a composite I built from two freely licensed photographs
-on Wikimedia Commons, over a warm kitchen backdrop I drew in code, with
-flour dust and the glowing eyes added in the edit:
+I tried image generation first and it refused, so the picture is a
+composite I built from freely licensed photographs on Wikimedia Commons:
 
-- Robot: "Anki Cozmo.png" by DecafPotato, CC BY-SA 4.0,
-  https://commons.wikimedia.org/wiki/File:Anki_Cozmo.png
+- Robot: "NAO Robot .jpg" by Softbank Robotics Europe, CC BY-SA 4.0,
+  https://commons.wikimedia.org/wiki/File:NAO_Robot_.jpg
 - Sourdough loaf: "Sourdough Bread Loaf.jpg" by Agelaia, CC BY 4.0,
   https://commons.wikimedia.org/wiki/File:Sourdough_Bread_Loaf.jpg
+- Kitchen: "This cozy kitchen showcases modern design elements.jpg"
+  by Shixart1985, CC BY 2.0,
+  https://commons.wikimedia.org/wiki/File:This_cozy_kitchen_showcases_modern_design_elements.jpg
 
-Changes made: both photos were cropped and composited into one scene;
-the loaf was tilted on a drawn wooden board, and flour dust plus glowing
-eyes were painted on. The composite image is shared under CC BY-SA 4.0,
-matching the robot photo's licence. The code in this repo is MIT (see
-LICENSE).
+Changes made: the robot was cut out and placed in the kitchen, the loaf
+was warped so one side sags and set against its outstretched arm, and
+flour dust was painted on. The composite image is shared under
+CC BY-SA 4.0, matching the robot photo's licence. The code in this repo
+is MIT (see LICENSE).
