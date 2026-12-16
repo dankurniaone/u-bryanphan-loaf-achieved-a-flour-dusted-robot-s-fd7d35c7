@@ -35,6 +35,10 @@ composite I built from freely licensed photographs on Wikimedia Commons:
 
 Changes made: the robot was cut out and placed in the kitchen, the loaf
 was warped so one side sags and set against its outstretched arm, and
-flour dust was painted on. The composite image is shared under
+flour dust was painted on. Round 3 tried image generation again and it
+was blocked again, so this version reworks the same composite: a
+tighter crop, warmer grade, contact shadows under the feet, steam
+above the loaf, and a denser flour cloud around the robot. The
+composite image is shared under
 CC BY-SA 4.0, matching the robot photo's licence. The code in this repo
 is MIT (see LICENSE).

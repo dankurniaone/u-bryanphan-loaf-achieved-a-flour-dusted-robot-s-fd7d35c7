@@ -29,6 +29,32 @@ def main() -> int:
     if os.path.getsize(source) > 1_048_576:
         print("entry image exceeds 1 MiB", file=sys.stderr)
         return 1
+    # Gate guard: exactly 1024x1024. JPEG dimensions sit in the SOF0
+    # segment; scan the markers instead of trusting the file name.
+    with open(source, "rb") as fh:
+        data = fh.read()
+    size = None
+    if data[:2] == b"\xff\xd8":
+        pos = 2
+        while pos + 9 < len(data):
+            if data[pos] != 0xFF:
+                break
+            marker = data[pos + 1]
+            if marker in (0xC0, 0xC1, 0xC2):
+                height = int.from_bytes(data[pos + 5 : pos + 7], "big")
+                width = int.from_bytes(data[pos + 7 : pos + 9], "big")
+                size = (width, height)
+                break
+            length = int.from_bytes(data[pos + 2 : pos + 4], "big")
+            pos += 2 + length
+    elif data[:8] == b"\x89PNG\r\n\x1a\n":
+        size = (
+            int.from_bytes(data[16:20], "big"),
+            int.from_bytes(data[20:24], "big"),
+        )
+    if size != (1024, 1024):
+        print(f"entry image is {size}, want (1024, 1024)", file=sys.stderr)
+        return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
